@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noalcotime</title>
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <div class="container">
+        <div class="timer" id="timer">0д 0ч 0м</div>
+        <h1>Без алкоголя</h1>
+        
+        <div class="achievement" id="currentAchievement">
+            <div class="achievement-title" id="achievementTitle">🚀 Стартовали!</div>
+            <div class="achievement-desc" id="achievementDesc">Первый шаг к здоровой жизни!</div>
+        </div>
+        
+        <div class="achievements-list" id="achievementsList"></div>
+    </div>
+    
+    <!-- Кнопка "Сорвался" -->
+    <button class="slipped-btn" id="slippedBtn">
+        <span>🤮</span> Сорвался
+    </button>
+    
+    <!-- Кнопка "Причины срыва" -->
+    <button class="reasons-btn" id="reasonsBtn" style="display: none;">📝 Причины срыва</button>
+    
+    <!-- Модальное окно начальной настройки -->
+    <div class="modal-overlay" id="setupModal" style="display: none;">
+        <div class="modal">
+            <div class="modal-title">🎯 Начнем трезвый путь!</div>
+            <div class="modal-subtitle">Выберите дату и время начала</div>
+            
+            <div class="datetime-input">
+                <div class="datetime-row">
+                    <div class="datetime-label">Дата:</div>
+                    <div class="datetime-value" id="currentDate">11 января 2026</div>
+                </div>
+                <div class="datetime-row">
+                    <div class="datetime-label">Время:</div>
+                    <div class="datetime-value" id="currentTime">20:00</div>
+                </div>
+                
+                <div class="datetime-controls">
+                    <button class="datetime-btn" id="prevDayBtn">← День</button>
+                    <button class="datetime-btn" id="nextDayBtn">День →</button>
+                    <button class="datetime-btn" id="prevHourBtn">← Час</button>
+                    <button class="datetime-btn" id="nextHourBtn">Час →</button>
+                    <button class="datetime-btn" id="prevMinuteBtn">← Минута</button>
+                    <button class="datetime-btn" id="nextMinuteBtn">Минута →</button>
+                </div>
+            </div>
+            
+            <div class="modal-buttons">
+                <button class="modal-btn start-now-btn" id="startNowBtn">С этого момента</button>
+                <button class="modal-btn start-custom-btn" id="startCustomBtn">Начать</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Модальное окно для срыва -->
+    <div class="modal-overlay slipped-modal" id="slippedModal" style="display: none;">
+        <div class="modal">
+            <div class="modal-title">Ну ничего себе!</div>
+            <textarea id="reasonText" placeholder="Че случилось, рассказывай"></textarea>
+            <div class="modal-buttons">
+                <button class="modal-btn save-btn" id="saveReasonBtn">Сохранить</button>
+                <button class="modal-btn cancel-btn" id="cancelBtn">Отмена</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Модальное окно для просмотра причин -->
+    <div class="modal-overlay reasons-modal" id="reasonsModal" style="display: none;">
+        <div class="modal reasons-modal">
+            <div class="modal-title">📋 История срывов</div>
+            <div id="reasonsList" class="reasons-list">
+                <!-- Причины будут добавляться здесь -->
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn cancel-btn" id="closeReasonsBtn">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+ <script src="main.js"></script>
+</body>
+</html>
